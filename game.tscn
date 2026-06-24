@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dckkslpxxy1ts"]
+
+[ext_resource type="PackedScene" uid="uid://cdylm8b2v5yng" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://cjr6lrk6y44bk" path="res://game.gd" id="1_feb5d"]
+
+[node name="Game" type="Node2D" unique_id=1549947693]
+script = ExtResource("1_feb5d")
+
+[node name="Player" parent="." unique_id=2095310578 instance=ExtResource("1_80nbo")]
+position = Vector2(37, 58)
+
+[node name="Lazers" type="Node2D" parent="." unique_id=1841645270]
+
+[connection signal="shoot_lazer" from="Player" to="." method="_on_player_shoot_lazer"]

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b84gh3ardma2a"]
+
+[ext_resource type="Texture2D" uid="uid://2f6tckyvtxv0" path="res://assets/textures/projectile/laser1.png" id="1_avoeb"]
+[ext_resource type="Script" uid="uid://c1xswjuxpyh5a" path="res://lazer.gd" id="1_pxg10"]
+[ext_resource type="Texture2D" uid="uid://bhy7vkhtox7e5" path="res://assets/textures/projectile/laser2.png" id="3_v6c0s"]
+[ext_resource type="Texture2D" uid="uid://rblu7quuv75k" path="res://assets/textures/projectile/hit1.png" id="4_iwk8w"]
+[ext_resource type="Texture2D" uid="uid://cp88abud44ojb" path="res://assets/textures/projectile/hit2.png" id="5_atp7i"]
+[ext_resource type="Texture2D" uid="uid://gf3mojgctr0g" path="res://assets/textures/projectile/hit3.png" id="6_shive"]
+[ext_resource type="Texture2D" uid="uid://b88pgig0s4t4s" path="res://assets/textures/projectile/hit4.png" id="7_mspqg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ml6d7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_avoeb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_v6c0s")
+}],
+"loop": true,
+"name": &"default",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_iwk8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_atp7i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_shive")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mspqg")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pxg10"]
+radius = 3.0
+height = 20.0
+
+[node name="Lazer" type="Area2D" unique_id=1744077527]
+script = ExtResource("1_pxg10")
+speed = 300.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=641245533]
+sprite_frames = SubResource("SpriteFrames_ml6d7")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1352908792]
+visible = false
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_pxg10")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1631016770]
+rect = Rect2(-12, -3, 3, 6)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
